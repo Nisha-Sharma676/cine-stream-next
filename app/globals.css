@@ -210,3 +210,13 @@ body {
 .movie-card button:hover {
   background-color: #b20710;
 }
+/* Navbar link colors */
+.navbar nav a,
+.navbar nav a:visited {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.navbar nav a:hover {
+  color: #e50914;
+}
