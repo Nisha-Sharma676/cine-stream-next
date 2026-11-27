@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cine-Stream
+
+**Cine-Stream** is a movie discovery web application built with Next.js 15 and the TMDB API. It allows users to explore popular movies, search for movies, view detailed movie information, and manage their favorite movies.
+
+## Features
+
+- **Popular Movies:** Browse popular movies fetched directly from the TMDB API.
+- **Movie Search:** Search for movies by title.
+- **Movie Details:** View movie posters, release dates, ratings, and descriptions.
+- **Favorites:** Add or remove movies from your personal favorites list.
+- **Dynamic Routing:** Access individual movie pages using dynamic routes.
+- **SEO Metadata:** Dynamic page titles and descriptions for movie detail pages.
+- **Responsive UI:** Clean and user-friendly movie browsing interface.
+
+## Tech Stack
+
+- Next.js 15 (App Router)
+- React
+- JavaScript
+- CSS
+- TMDB API
+- Next.js Server and Client Components
+
+## Project Structure
+
+```text
+cine-stream-next/
+├── app/
+│   ├── api/
+│   │   └── search/
+│   │       └── route.js
+│   ├── components/
+│   │   ├── MovieSearch.js
+│   │   └── Navbar.js
+│   ├── favorites/
+│   │   └── page.js
+│   ├── movie/
+│   │   └── [id]/
+│   │       └── page.js
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+├── lib/
+│   └── tmdb.js
+├── public/
+├── Prompts.md
+├── next.config.mjs
+├── package.json
+└── README.md
+```
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Nisha-Sharma676/cine-stream-next.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd cine-stream-next
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the project root and add your TMDB API Read Access Token:
+
+```env
+TMDB_API_KEY=your_tmdb_read_access_token
+```
+
+Replace the placeholder with your actual TMDB token.
+
+**Important:** Never upload `.env.local` or expose your API token publicly.
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Application Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Description |
+|---|---|
+| `/` | Homepage with popular movies and search |
+| `/favorites` | User's favorite movies |
+| `/movie/[id]` | Dynamic movie details page |
+| `/api/search` | Movie search API endpoint |
 
-## Learn More
+## API Integration
 
-To learn more about Next.js, take a look at the following resources:
+Cine-Stream uses the [TMDB API](https://developer.themoviedb.org/docs) to retrieve popular movies, search results, and movie details.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Movie data is fetched on the server where appropriate, while interactive features are handled using Client Components.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Information
 
-## Deploy on Vercel
+**Project:** Cine-Stream  
+**Framework:** Next.js 15  
+**Architecture:** App Router  
+**Data Source:** TMDB API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
