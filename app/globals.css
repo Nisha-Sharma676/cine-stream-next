@@ -5,9 +5,22 @@
 }
 
 body {
+  background: #f5f5f5;
+  color: #222222;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Theme */
+body:has(.navbar.dark) {
   background: #101014;
   color: white;
-  font-family: Arial, sans-serif;
+}
+
+/* Light Theme */
+body:has(.navbar.light) {
+  background: #f5f5f5;
+  color: #222222;
 }
 
 .app {
@@ -15,9 +28,20 @@ body {
 }
 
 .navbar {
-  background: #19191f;
   padding: 25px 5%;
   border-bottom: 1px solid #303038;
+  transition: background 0.3s ease;
+}
+
+.navbar.dark {
+  background: #19191f;
+  color: white;
+}
+
+.navbar.light {
+  background: #ffffff;
+  color: #222222;
+  border-bottom: 1px solid #dddddd;
 }
 
 .navbar h1 {
@@ -31,12 +55,38 @@ body {
   margin-top: 8px;
 }
 
+.navbar.light p {
+  color: #666666;
+}
+
+.navbar nav {
+  margin-top: 18px;
+}
+
+.navbar nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar nav a:hover {
+  color: #e50914;
+}
+
+.navbar button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
 .container {
   padding: 35px 5%;
 }
 
+.container h1,
 .container h2 {
-  font-size: 26px;
   margin-bottom: 25px;
 }
 
@@ -47,11 +97,17 @@ body {
 }
 
 .movie-card {
-  background: #1d1d25;
+  background: #ffffff;
+  color: #222222;
   border-radius: 12px;
   overflow: hidden;
   padding-bottom: 15px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+body:has(.navbar.dark) .movie-card {
+  background: #1d1d25;
+  color: #ffffff;
 }
 
 .movie-card:hover {
@@ -71,8 +127,12 @@ body {
 }
 
 .movie-card p {
-  color: #aaa;
+  color: #777777;
   margin: 0 12px 8px;
+}
+
+body:has(.navbar.dark) .movie-card p {
+  color: #aaa;
 }
 
 .movie-card span {
@@ -80,6 +140,83 @@ body {
   margin-left: 12px;
 }
 
+.movie-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.movie-card button {
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.movie-card button:hover {
+  background: #b20710;
+}
+
+/* Search and Filters */
+.container input[type="text"],
+.container select {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #222222;
+}
+
+body:has(.navbar.dark) .container input[type="text"],
+body:has(.navbar.dark) .container select {
+  background: #1d1d25;
+  color: white;
+  border-color: #555555;
+}
+
+.container input:focus,
+.container select:focus {
+  outline: none;
+  border-color: #e50914;
+}
+
+.container input::placeholder {
+  color: #999999;
+}
+
+/* Reset Filters */
+.container > button {
+  padding: 10px 15px;
+  margin-bottom: 25px;
+  border: none;
+  border-radius: 6px;
+  background: #e50914;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.loader {
+  text-align: center;
+  padding: 30px;
+  color: #aaa;
+}
+
+.empty-message {
+  margin-top: 20px;
+  color: #888888;
+}
+
+/* Mobile Responsive */
 @media (max-width: 600px) {
   .movie-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -89,134 +226,4 @@ body {
   .movie-card img {
     height: 220px;
   }
-}
-
-.search-input {
-  width: 100%;
-  padding: 15px 18px;
-  margin-bottom: 30px;
-  background: #1d1d25;
-  border: 1px solid #444;
-  border-radius: 8px;
-  color: white;
-  font-size: 16px;
-  outline: none;
-}
-
-.search-input:focus {
-  border-color: #e50914;
-}
-
-.search-input::placeholder {
-  color: #999;
-}
-
-.container h2 {
-  color: white;
-}
-
-.loader {
-  text-align: center;
-  padding: 30px;
-  color: #aaa;
-  min-height: 60px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 25px;
-  margin-top: 18px;
-}
-
-.nav-links a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.nav-links a:hover {
-  color: #e50914;
-}
-
-.favorite-btn {
-  display: block;
-  width: calc(100% - 24px);
-  margin: 12px;
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  background: #e50914;
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.favorite-btn:hover {
-  background: #b20710;
-}
-
-.empty-message {
-  color: #aaa;
-  margin-top: 20px;
-}
-/* Improve movie title readability */
-.movie-card {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.movie-card a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.movie-card h3 {
-  color: #ffffff;
-}
-/* Search box styling */
-.container input[type="text"] {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  padding: 12px 15px;
-  margin-bottom: 25px;
-  box-sizing: border-box;
-  border: 1px solid #555;
-  border-radius: 6px;
-  font-size: 15px;
-  background-color: #ffffff;
-  color: #222222;
-}
-
-/* Search placeholder */
-.container input[type="text"]::placeholder {
-  color: #777777;
-}
-/* Favorite button styling */
-.movie-card button {
-  background-color: #e50914;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  padding: 7px 10px;
-  margin-top: 8px;
-  margin-left: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.movie-card button:hover {
-  background-color: #b20710;
-}
-/* Navbar link colors */
-.navbar nav a,
-.navbar nav a:visited {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.navbar nav a:hover {
-  color: #e50914;
 }

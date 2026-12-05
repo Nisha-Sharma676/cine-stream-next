@@ -1,5 +1,6 @@
 import { getPopularMovies } from "@/lib/tmdb";
 import MovieSearch from "./components/MovieSearch";
+import Navbar from "./components/Navbar";
 
 export default async function Home() {
   const data = await getPopularMovies(1);
@@ -7,10 +8,7 @@ export default async function Home() {
 
   return (
     <div className="app">
-      <header className="navbar">
-        <h1>CINE-STREAM</h1>
-        <p>Discover Your Next Favourite Movie</p>
-      </header>
+      <Navbar />
 
       <main className="container">
         <h2>Popular Movies</h2>

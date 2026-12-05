@@ -1,23 +1,32 @@
 "use client";
-
-import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  addFavorite,
+  removeFavorite,
+} from "../../lib/features/favorites/favoritesSlice";
+import {
+  setSelectedGenre,
+  setMinRating,
+  resetFilters,
+} from "../../lib/features/filters/filtersSlice";
+import { useEffect, useState, useMemo, useCallback } from "react";
 
 export default function MovieSearch({ initialMovies }) {
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [favorites, setFavorites] = useState([]);
+  const dispatch = useDispatch();
+  const favorites = useSelector((state) => state.favorites.favorites);
+  const selectedGenre = useSelector(
+    (state) => state.filters.selectedGenre
+  );
 
-  // Load saved favorites
-  useEffect(() => {
-    const saved = JSON.parse(
-      localStorage.getItem("cine-stream-favorites") || "[]"
-    );
-    setFavorites(saved);
-  }, []);
+  const minRating = useSelector(
+    (state) => state.filters.minRating
+  );
 
   // Search movies
   useEffect(() => {
@@ -60,21 +69,32 @@ export default function MovieSearch({ initialMovies }) {
   }, [query]);
 
   // Add or remove favorites
-  function toggleFavorite(movie) {
-    const exists = favorites.some((item) => item.id === movie.id);
-
-    const updated = exists
-      ? favorites.filter((item) => item.id !== movie.id)
-      : [...favorites, movie];
-
-    setFavorites(updated);
-    localStorage.setItem(
-      "cine-stream-favorites",
-      JSON.stringify(updated)
+  const toggleFavorite = useCallback((movie) => {
+    const exists = favorites.some(
+      (item) => item.id === movie.id
     );
-  }
 
-  const movies = query.trim() ? searchResults : initialMovies;
+    if (exists) {
+      dispatch(removeFavorite(movie.id));
+    } else {
+      dispatch(addFavorite(movie));
+    }
+  }, [favorites, dispatch]);
+    
+
+  const baseMovies = query.trim() ? searchResults : initialMovies;
+
+  const movies = useMemo(() => {
+    return baseMovies.filter((movie) => {
+      const matchesGenre =
+        selectedGenre === "all" ||
+        movie.genre_ids?.includes(Number(selectedGenre));
+
+      const matchesRating = movie.vote_average >= minRating;
+
+      return matchesGenre && matchesRating;
+    });
+  }, [baseMovies, selectedGenre, minRating]);
 
   return (
     <section>
@@ -86,6 +106,38 @@ export default function MovieSearch({ initialMovies }) {
         aria-label="Search movies"
       />
 
+    <select
+      value={selectedGenre}
+      onChange={(e) => dispatch(setSelectedGenre(e.target.value))}
+    >
+      <option value="all">All Genres</option>
+      <option value="28">Action</option>
+      <option value="12">Adventure</option>
+      <option value="16">Animation</option>
+      <option value="35">Comedy</option>
+      <option value="80">Crime</option>
+      <option value="18">Drama</option>
+      <option value="27">Horror</option>
+      <option value="10749">Romance</option>
+      <option value="878">Science Fiction</option>
+      <option value="53">Thriller</option>
+    </select>
+
+    
+    <select
+      value={minRating}
+      onChange={(e) => dispatch(setMinRating(Number(e.target.value)))}
+    >
+      <option value={0}>All Ratings</option>
+      <option value={5}>5+ Rating</option>
+      <option value={6}>6+ Rating</option>
+      <option value={7}>7+ Rating</option>
+      <option value={8}>8+ Rating</option>
+    </select>
+
+    <button onClick={() => dispatch(resetFilters())}>
+      Reset Filters
+    </button>
       {loading && <p>Searching movies...</p>}
       {error && <p>{error}</p>}
 
