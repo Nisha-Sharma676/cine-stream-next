@@ -42,3 +42,25 @@
 - Explain how to verify Redux actions and state using Redux DevTools.
 - Help run ESLint and Next.js production build checks.
 - Explain Git staging, commit, and push commands.
+
+## 7. Jest and React Testing Library Implementation
+
+- Explain Jest and React Testing Library and their role in frontend testing.
+- Help install and configure Jest with Next.js 15.
+- Explain the purpose of the jsdom testing environment.
+- Help configure `jest.config.js` and `jest.setup.js`.
+- Explain how to write unit tests for React components.
+- Help test Navbar component rendering and navigation links.
+- Help test MovieSearch component and its initial movie rendering.
+- Explain how to test user interactions using `userEvent`.
+- Help test movie search input, genre filtering, and favorite functionality.
+- Explain how to mock API fetch requests without using an active internet connection.
+- Help test successful API responses and API error handling.
+- Explain how to test the Next.js homepage.
+- Help configure Redux Provider for component testing.
+- Explain code coverage: statements, branches, functions, and lines.
+- Help generate coverage reports using `npm test -- --coverage`.
+- Help achieve the minimum 70% code coverage requirement.
+- Help debug Jest configuration and test failures.
+- Explain how to run all test suites using `npm test -- --runInBand`.
+- Help prepare a testing demonstration and GitHub submission.

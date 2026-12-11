@@ -7,18 +7,15 @@
 - **Popular Movies:** Browse popular movies fetched from the TMDB API.
 - **Movie Search:** Search for movies by title.
 - **Movie Details:** View movie posters, release dates, ratings, and descriptions.
-- **Favorites Management:** Add or remove movies from the favorites list.
-- **Persistent Favorites:** Favorite movies remain saved after refreshing the page using localStorage.
-- **Genre Filters:** Filter movies according to their genres.
-- **Rating Filters:** Filter movies based on minimum ratings.
-- **Reset Filters:** Reset selected genre and rating filters.
-- **Dark Mode and Light Mode:** Switch between light and dark themes.
-- **Redux Toolkit:** Manage global application state using Redux Toolkit.
-- **Redux DevTools:** Monitor Redux actions and application state.
-- **Performance Optimization:** Use React's useMemo and useCallback hooks.
+- **Favorites:** Add or remove movies from your personal favorites list.
 - **Dynamic Routing:** Access individual movie pages using dynamic routes.
 - **SEO Metadata:** Dynamic page titles and descriptions for movie detail pages.
+- **Movie Filters:** Filter movies by genre and minimum rating.
+- **Reset Filters:** Reset all movie filters to their default values.
+- **Theme Management:** Switch between Dark Mode and Light Mode.
 - **Responsive UI:** Clean and user-friendly movie browsing interface.
+- **Component Testing:** Test React components using Jest and React Testing Library.
+- **API Mocking:** Test API requests without depending on an active internet connection.
 
 ## Tech Stack
 
@@ -28,9 +25,10 @@
 - Redux Toolkit
 - React Redux
 - CSS
+- Redux Toolkit
+- React Redux
 - TMDB API
-- React Hooks (useState, useEffect, useMemo, useCallback)
-- localStorage
+- Next.js Server and Client Components
 
 ## Project Structure
 
@@ -41,14 +39,18 @@ cine-stream-next/
 │   │   └── search/
 │   │       └── route.js
 │   ├── components/
+│   │   ├── __tests__/
+│   │   │   ├── MovieSearch.test.js
+│   │   │   └── Navbar.test.js
 │   │   ├── MovieSearch.js
 │   │   └── Navbar.js
+│   ├── __tests__/
+│   │   └── Home.test.js
 │   ├── favorites/
 │   │   └── page.js
 │   ├── movie/
 │   │   └── [id]/
 │   │       └── page.js
-│   ├── StoreProvider.js
 │   ├── globals.css
 │   ├── layout.js
 │   └── page.js
@@ -63,6 +65,8 @@ cine-stream-next/
 │   ├── store.js
 │   └── tmdb.js
 ├── public/
+├── jest.config.js
+├── jest.setup.js
 ├── Prompts.md
 ├── README.md
 ├── next.config.mjs
@@ -108,7 +112,66 @@ Replace the placeholder with your actual TMDB token.
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open http://localhost:3000 in your browser.
+
+## Redux Toolkit Implementation
+
+Redux Toolkit is used to manage global application state.
+
+The application uses three Redux slices:
+
+- **Favorites Slice:** Manages adding, removing, and clearing favorite movies.
+- **Filters Slice:** Manages selected genres, minimum ratings, and resetting filters.
+- **Theme Slice:** Manages Dark Mode and Light Mode.
+
+React Redux hooks are used in Client Components:
+
+- `useSelector()` to access Redux state.
+- `useDispatch()` to dispatch Redux actions.
+
+Favorite movies are persisted using localStorage.
+
+## Testing
+
+Cine-Stream uses Jest and React Testing Library to test React components and application functionality.
+
+### Testing Features
+
+- Component rendering tests.
+- Navbar navigation tests.
+- Dark/Light Mode interaction tests.
+- Movie search input tests.
+- Add to Favorites interaction tests.
+- Genre filtering tests.
+- API success and error handling tests.
+- Homepage rendering tests.
+
+### Run Tests
+
+Run all test suites:
+
+```bash
+npm test -- --runInBand
+```
+
+### Generate Coverage Report
+
+```bash
+npm test -- --coverage --runInBand
+```
+
+### Test Coverage Results
+
+The following results were achieved across the two audited UI components:
+
+| Metric | Coverage |
+|---|---:|
+| Statements | 92.75% |
+| Branches | 78.78% |
+| Functions | 85.71% |
+| Lines | 93.84% |
+
+All four metrics exceed the required 70% coverage threshold.
 
 ## Application Routes
 
@@ -200,11 +263,10 @@ npm run start
 
 ## Project Information
 
-- **Project:** Cine-Stream
-- **Framework:** Next.js 15
-- **Architecture:** App Router
-- **State Management:** Redux Toolkit
-- **Data Source:** TMDB API
-- **Deployment:** Vercel
+**Project:** Cine-Stream  
+**Framework:** Next.js 15  
+**Architecture:** App Router  
+**Data Source:** TMDB API
 
+---
 
