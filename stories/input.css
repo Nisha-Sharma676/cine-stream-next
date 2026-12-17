@@ -1,0 +1,40 @@
+.storybook-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+  font-family: Arial, sans-serif;
+}
+
+.storybook-input-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.storybook-input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.storybook-input:focus {
+  border-color: #2563eb;
+}
+
+.storybook-input:disabled {
+  background-color: #f1f1f1;
+  cursor: not-allowed;
+}
+
+.storybook-input-error {
+  border-color: #dc2626;
+}
+
+.storybook-input-message {
+  color: #dc2626;
+  font-size: 12px;
+}

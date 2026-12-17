@@ -1,0 +1,39 @@
+.storybook-button {
+  font-family: Arial, sans-serif;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.storybook-button--primary {
+  color: white;
+  background-color: #2563eb;
+}
+
+.storybook-button--secondary {
+  color: #2563eb;
+  background-color: transparent;
+  border: 2px solid #2563eb;
+}
+
+.storybook-button--small {
+  font-size: 12px;
+  padding: 8px 14px;
+}
+
+.storybook-button--medium {
+  font-size: 14px;
+  padding: 12px 20px;
+}
+
+.storybook-button--large {
+  font-size: 16px;
+  padding: 16px 28px;
+}
+
+.storybook-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
