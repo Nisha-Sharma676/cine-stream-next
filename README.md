@@ -25,8 +25,6 @@
 - Redux Toolkit
 - React Redux
 - CSS
-- Redux Toolkit
-- React Redux
 - TMDB API
 - Next.js Server and Client Components
 
@@ -64,14 +62,28 @@ cine-stream-next/
 │   │       └── themeSlice.js
 │   ├── store.js
 │   └── tmdb.js
+├── .storybook/
+│   ├── main.mjs
+│   └── preview.jsx
+├── stories/
+│   ├── Button.jsx
+│   ├── Button.stories.js
+│   ├── Input.jsx
+│   ├── Input.stories.js
+│   ├── MovieCard.jsx
+│   ├── MovieCard.stories.js
+│   └── *.css
 ├── public/
 ├── jest.config.js
 ├── jest.setup.js
 ├── Prompts.md
 ├── README.md
+├──vitest.config.ts
+├──vitest.shims.d.ts
 ├── next.config.mjs
 ├── package.json
 └── package-lock.json
+
 ```
 
 ## Getting Started
@@ -252,6 +264,61 @@ Start the production server:
 ```bash
 npm run start
 ```
+
+## Storybook Component Development
+
+Cine-Stream uses Storybook to develop, document, and test reusable UI components independently from the main Next.js application.
+
+### Storybook Components
+
+Three reusable UI components have been created:
+
+1. **Button**
+   - Primary, Secondary, and Disabled states.
+   - Configurable label, size, and background color.
+   - Interactive properties using Storybook Controls.
+
+2. **Input Field**
+   - Configurable label and placeholder.
+   - Text, Email, and Password input types.
+   - Default, Disabled, and Error states.
+
+3. **MovieCard**
+   - Displays movie title, release year, rating, and genre.
+   - Supports configurable movie descriptions and poster URLs.
+   - Includes Default, Popular Movie, and Custom Movie stories.
+
+### Storybook Features
+
+- Interactive Args and Controls.
+- Light and Dark theme preview.
+- Component documentation using Autodocs.
+- Accessibility addon.
+- Independent component development without running the Next.js application.
+
+### Run Storybook Locally
+
+Start the Storybook development server:
+
+```bash
+npm run storybook
+```
+
+Open http://localhost:6006/ in your browser.
+
+### Build Storybook
+
+Generate a static Storybook build:
+
+```bash
+npm run build-storybook
+```
+
+The generated static files are available in the `storybook-static` directory.
+
+### Live Storybook
+
+**Storybook URL:** https://cine-stream-next-89sd-13i6hwadb-vision-demo1.vercel.app/
 
 ## Live Demo
 
