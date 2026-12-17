@@ -64,3 +64,21 @@
 - Help debug Jest configuration and test failures.
 - Explain how to run all test suites using `npm test -- --runInBand`.
 - Help prepare a testing demonstration and GitHub submission.
+
+## 8. Storybook Component Development and Documentation
+
+- Explain Storybook and its role in isolated UI component development.
+- Help configure Storybook with Next.js 15 using the `@storybook/nextjs-vite` framework.
+- Explain Storybook configuration in `.storybook/main.mjs` and `.storybook/preview.jsx`.
+- Help create reusable Button, Input Field, and MovieCard components.
+- Help write stories for each component using Storybook CSF.
+- Explain how to define Primary, Secondary, Disabled, Default, and Error component states.
+- Help configure Args and Controls to dynamically modify component properties.
+- Explain how to add Light and Dark theme switching using globalTypes and decorators.
+- Help configure component CSS for Storybook previews.
+- Explain how to run Storybook separately from the Next.js application using `npm run storybook`.
+- Help generate a static Storybook build using `npm run build-storybook`.
+- Help configure Vercel deployment using `storybook-static` as the output directory.
+- Help troubleshoot Storybook build and deployment errors.
+- Explain Git commands for staging, committing, and pushing Storybook files.
+- Help verify the deployed Storybook URL and test all component stories.
